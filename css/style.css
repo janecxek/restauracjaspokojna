@@ -30,8 +30,13 @@ section{padding-top:clamp(88px,10vw,156px);padding-bottom:clamp(88px,10vw,156px)
 em.acc{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
 .h2{font-size:clamp(38px,4.6vw,68px);line-height:1.02;letter-spacing:-.035em;font-weight:500}
 .h2 .soft{color:#6b605a}
+/* stałe wiersze nagłówków: .ln = zawsze osobny wiersz, .lm = osobny wiersz tylko na telefonie; .half = nagłówek w połowie szerokości */
+.h2 .ln{display:block;white-space:nowrap}
+.h2.half{font-size:clamp(34px,3.5vw,50px)}
+.dishes .h2{font-size:clamp(30px,3vw,44px)}
 h1,h2,h3,blockquote{text-wrap:balance}
-p,li,dd,.lead{text-wrap:pretty}
+p,li,dd,.mi>span{text-wrap:pretty}
+.lead,.hero .sub,.pts li,.tl-step p,.hall .facts span,.card .open p{text-wrap:balance}
 .h2.one{white-space:nowrap;font-size:min(6.4vw,64px)}
 .book .wrapb>*,.f2>*{min-width:0}
 .inp{min-width:0;max-width:100%}
@@ -157,7 +162,7 @@ html[data-theme="karmel"]{--rose:#7a5238;--acc-bg:linear-gradient(140deg,#98694a
 
 /* DOORS — two worlds */
 .doors{padding-bottom:clamp(60px,7vw,110px)}
-.doors .intro{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(36px,4vw,56px)}
+.doors .intro{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:end;margin-bottom:clamp(36px,4vw,56px)}
 .doors .intro p{justify-self:end}
 .dgrid{display:flex;gap:14px;height:min(80vh,720px)}
 .door{position:relative;flex:1;border-radius:24px;overflow:hidden;color:#fff;transition:flex .9s var(--ease);background:#2b211c}
@@ -178,6 +183,7 @@ html[data-theme="karmel"]{--rose:#7a5238;--acc-bg:linear-gradient(140deg,#98694a
 /* section heads */
 .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:clamp(36px,4vw,56px)}
 .head .lead{max-width:40ch}
+.head>.h2{flex:none}
 
 /* occasions track */
 .occ{overflow:hidden;padding-top:clamp(60px,7vw,110px)}
@@ -421,7 +427,8 @@ footer h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weig
 footer .cols .logo{display:inline-flex}
 footer .cols a,footer .cols p{display:block;font-size:15.5px;line-height:1.9}
 footer .cols a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
-footer .word{font-size:clamp(56px,14.2vw,236px);font-weight:500;letter-spacing:.06em;line-height:.8;margin-top:56px;color:transparent;-webkit-text-stroke:1px rgba(244,237,229,.16);white-space:nowrap;text-align:center;overflow:hidden}
+footer .word{font-size:17cqi;font-weight:500;letter-spacing:.06em;padding-left:.06em;line-height:1;margin-top:40px;color:transparent;-webkit-text-stroke:1px rgba(244,237,229,.16);white-space:nowrap;text-align:center}
+footer.site>.wrap{container-type:inline-size}
 footer .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;font-size:13px;color:rgba(244,237,229,.5)}
 
 /* FAB + sticky */
@@ -461,6 +468,10 @@ footer .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap
   .nav .wrap,.nav.is-scrolled .wrap{padding-left:calc(var(--pad) + 20px);padding-right:calc(var(--pad) + 10px)}
   .mmenu{padding-left:calc(var(--pad) + 20px);padding-right:calc(var(--pad) + 20px)}
   section{padding-top:84px;padding-bottom:84px}
+  .h2,.h2.half{font-size:min(7.2vw,52px);line-height:1.08}
+  .h2 .lm{display:block;white-space:nowrap}
+  .dishes .h2{font-size:min(7.2vw,44px)}
+  .dishes .lbl{flex-direction:column;align-items:flex-start}
   .nav .links,.nav .right .btn{display:none}
   .burger{display:block;margin-right:-10px}
   .logo b{font-size:18px}
